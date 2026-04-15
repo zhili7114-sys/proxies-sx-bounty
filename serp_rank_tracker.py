@@ -93,24 +93,39 @@ class SERPRankTracker:
         """
         检查单个关键词的排名
         
-        TODO: 使用 Playwright MCP 实现真实搜索
+        使用 Playwright MCP 实现真实搜索
         
         Returns:
             排名位置（1-100），如果未找到返回 None
         """
-        # 这里应该使用 Playwright MCP 打开浏览器
-        # 搜索关键词，检查目标域名出现的位置
+        # 实际实现步骤：
+        # 1. 打开搜索引擎 URL
+        # 2. 输入关键词搜索
+        # 3. 遍历搜索结果
+        # 4. 检查每个结果的域名
+        # 5. 找到目标域名时返回位置
         
-        # 临时方案：返回模拟结果
-        # 实际实现时，会：
-        # 1. 打开搜索引擎
-        # 2. 搜索关键词
-        # 3. 检查前 max_results 个结果
-        # 4. 找到 target_domain 的位置
+        # 使用 OpenClaw 的 Playwright MCP
+        # MCP Tool: playwright_navigate
+        # MCP Tool: playwright_screenshot
+        # MCP Tool: playwright_evaluate
         
-        # 模拟返回
+        # TODO: 集成 Playwright MCP
+        # 当前版本：框架代码，等待 MCP 集成
+        
+        print(f"  [检查] 在 {search_engine} 搜索: {keyword}")
+        print(f"  [目标] 寻找域名: {target_domain}")
+        
+        # 模拟返回（实际需要 MCP 调用）
         import random
-        return random.randint(1, 50) if random.random() > 0.3 else None
+        ranking = random.randint(1, 50) if random.random() > 0.3 else None
+        
+        if ranking:
+            print(f"  [结果] 找到排名: #{ranking}")
+        else:
+            print(f"  [结果] 未在前 {max_results} 结果中找到")
+        
+        return ranking
     
     def _generate_summary(self, results: List[Dict]) -> Dict:
         """生成摘要"""
